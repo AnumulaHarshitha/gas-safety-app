@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script defer src="script.js"></script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IoT Safety Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  
+<p>Last updated: <span id="timestamp">-</span></p>
+
+  <h1>IoT Safety Monitoring Dashboard</h1>
+
+  <!-- Enable Button -->
+  <button id="enable-alarm" onclick="enableAlarm()">🔔 Enable Alarm</button>
+
+  <!-- Audio Elements -->
+  <audio id="alarm-mq2" src="MQ-2.mp3" preload="auto"></audio>
+  <audio id="alarm-mq7" src="MQ-7.mp3" preload="auto"></audio>
+  <audio id="alarm-mq135" src="MQ-135.mp3" preload="auto"></audio>
+  <audio id="alarm-dust" src="dust.mp3" preload="auto"></audio>
+  <audio id="alarm-pir" src="motion.mp3" preload="auto"></audio>
+  <audio id="alarm-flame" src="fire.mp3" preload="auto"></audio>
+  <audio id="alarm-verydanger" src="verydanger.mp3" preload="auto"></audio>
+
+  <!-- Dashboard -->
+  <div id="dashboard">
+    <div class="sensor" id="mq2">🟢 MQ-2 Gas: <span class="value">0</span>
+      <div class="bar"><div class="fill" id="bar-mq2"></div></div>
+    </div>
+    <div class="sensor" id="mq7">🟢 MQ-7 CO: <span class="value">0</span>
+      <div class="bar"><div class="fill" id="bar-mq7"></div></div>
+    </div>
+    <div class="sensor" id="mq135">🟢 MQ-135 Air Quality: <span class="value">0</span>
+      <div class="bar"><div class="fill" id="bar-mq135"></div></div>
+    </div>
+    <div class="sensor" id="dust">🟢 Dust: <span class="value">0</span>
+      <div class="bar"><div class="fill" id="bar-dust"></div></div>
+    </div>
+    <div class="sensor" id="pir">👤 PIR: <span class="value">No Motion</span></div>
+    <div class="sensor" id="flame">🔥 Flame: <span class="value">No Fire</span></div>
+  </div>
+
+  <!-- Alert Message -->
+  <div id="alert-message">System Status: Safe ✅</div>
+
+  <!-- Stop Alarm Button -->
+  <button onclick="stopAllAlarms()">⏹ Stop Alarm</button>
+
+  <!-- Chart -->
+  <canvas id="sensorChart" width="400" height="200"></canvas>
+
+  <!-- Script -->
+  <script src="app.js"></script>
+</body>
+</html>
